@@ -1,0 +1,6 @@
+{
+  "name": "Premium Hub",
+  "description": "Curated lifestyle and tech storefront with wishlist, cart, checkout, order tracking, and owner inventory management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

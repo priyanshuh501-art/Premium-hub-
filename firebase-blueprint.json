@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A lifestyle or tech product listed in the Premium Hub storefront.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "UID of the store owner who created the product." },
+        "name": { "type": "string", "description": "Product display title." },
+        "brand": { "type": "string", "description": "Brand name." },
+        "category": { "type": "string", "description": "Product category." },
+        "description": { "type": "string", "description": "Detailed product description." },
+        "price": { "type": "integer", "description": "Current selling price in INR." },
+        "oldPrice": { "type": "integer", "description": "Original MRP price in INR." },
+        "rating": { "type": "number", "description": "Average rating out of 5.0." },
+        "reviewCount": { "type": "integer", "description": "Total number of customer reviews." },
+        "etaText": { "type": "string", "description": "Estimated delivery window copy." },
+        "status": { "type": "string", "enum": ["Listed", "Hidden"], "description": "Visibility status in catalog." },
+        "imageKey": { "type": "string", "description": "Bundled drawable resource key." },
+        "photoUri": { "type": "string", "description": "Optional picked local media URI string." },
+        "variants": { "type": "array", "description": "Selectable product variant labels." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "brand",
+        "category",
+        "description",
+        "price",
+        "oldPrice",
+        "rating",
+        "reviewCount",
+        "etaText",
+        "status",
+        "imageKey",
+        "variants",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WishlistEntry": {
+      "title": "WishlistEntry",
+      "description": "A user's saved wishlist product reference.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "description": "Referenced product document ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["productId", "createdAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "An item in the user's shopping cart.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "description": "Referenced product ID." },
+        "productName": { "type": "string", "description": "Snapshot of product title." },
+        "brand": { "type": "string", "description": "Snapshot of brand name." },
+        "variant": { "type": "string", "description": "Selected variant option." },
+        "unitPrice": { "type": "integer", "description": "Price per unit in INR." },
+        "imageKey": { "type": "string", "description": "Bundled image resource key." },
+        "photoUri": { "type": "string", "description": "Optional custom photo URI." },
+        "quantity": { "type": "integer", "description": "Item quantity in cart." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "productId",
+        "productName",
+        "brand",
+        "variant",
+        "unitPrice",
+        "imageKey",
+        "quantity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer purchase order with shipping, billing, and fulfillment status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the customer who placed the order." },
+        "customerName": { "type": "string", "description": "Recipient full name." },
+        "phone": { "type": "string", "description": "Contact phone number." },
+        "address": { "type": "string", "description": "Full delivery address." },
+        "paymentMethod": { "type": "string", "enum": ["COD", "UPI"], "description": "Selected payment method." },
+        "upiRef": { "type": "string", "description": "Optional UPI transaction reference." },
+        "couponCode": { "type": "string", "description": "Optional applied promo code." },
+        "subtotal": { "type": "integer", "description": "Items subtotal in INR." },
+        "discount": { "type": "integer", "description": "Discount amount in INR." },
+        "deliveryFee": { "type": "integer", "description": "Delivery fee in INR." },
+        "total": { "type": "integer", "description": "Final payable amount in INR." },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Packed", "Shipped", "Delivered", "Cancelled"],
+          "description": "Current fulfillment step."
+        },
+        "itemCount": { "type": "integer", "description": "Total units ordered." },
+        "itemsSummary": { "type": "string", "description": "Human-readable item summary." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "customerName",
+        "phone",
+        "address",
+        "paymentMethod",
+        "subtotal",
+        "discount",
+        "deliveryFee",
+        "total",
+        "status",
+        "itemCount",
+        "itemsSummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "A line item belonging to an order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Denormalized customer UID." },
+        "productId": { "type": "string", "description": "Referenced product ID." },
+        "productName": { "type": "string", "description": "Ordered product name." },
+        "variant": { "type": "string", "description": "Ordered variant." },
+        "unitPrice": { "type": "integer", "description": "Unit price at time of order." },
+        "quantity": { "type": "integer", "description": "Units ordered." },
+        "imageKey": { "type": "string", "description": "Bundled drawable key." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "productId",
+        "productName",
+        "variant",
+        "unitPrice",
+        "quantity",
+        "imageKey",
+        "createdAt"
+      ]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Global storefront display, delivery, UPI, and coupon settings.",
+      "type": "object",
+      "properties": {
+        "shopName": { "type": "string", "description": "Store display title." },
+        "tagline": { "type": "string", "description": "Store subtitle." },
+        "tickerText": { "type": "string", "description": "Top announcement ticker text." },
+        "heroBadge": { "type": "string", "description": "Hero banner pill badge." },
+        "heroTitle": { "type": "string", "description": "Hero banner headline." },
+        "heroDesc": { "type": "string", "description": "Hero banner subtitle." },
+        "upiId": { "type": "string", "description": "Merchant UPI VPA for UPI checkout." },
+        "couponCode": { "type": "string", "description": "Active promotional coupon code." },
+        "couponDiscountPercent": { "type": "integer", "description": "Coupon discount percentage (0-90)." },
+        "freeDeliveryThreshold": { "type": "integer", "description": "Order subtotal threshold for free delivery." },
+        "deliveryFee": { "type": "integer", "description": "Standard delivery fee below threshold." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "shopName",
+        "tagline",
+        "tickerText",
+        "heroBadge",
+        "heroTitle",
+        "heroDesc",
+        "upiId",
+        "couponCode",
+        "couponDiscountPercent",
+        "freeDeliveryThreshold",
+        "deliveryFee",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Storefront product catalog managed by verified store admins."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistEntry" },
+      "description": "Per-user saved wishlist items."
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Per-user persistent shopping cart items."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders with shipping details and fulfillment status."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items under a customer order."
+    },
+    "/store_config/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Storefront banner, coupon, and UPI settings at document ID 'main'."
+    }
+  }
+}

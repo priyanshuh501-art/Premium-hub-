@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Premium Hub</string>
+    <string name="brand_initials">PH</string>
+    <string name="tagline_default">Curated Lifestyle &amp; Tech • India</string>
+    <string name="sign_in_headline">Curated Lifestyle &amp; Tech</string>
+    <string name="sign_in_subtitle">Sign in with Google to browse signature collections, sync your wishlist &amp; cart, and track live deliveries.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="owner_button_label">Owner</string>
+    <string name="nav_shop">Shop</string>
+    <string name="nav_wishlist">Wishlist</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_orders">Orders</string>
+    <string name="search_placeholder">Search products, brands, or categories…</string>
+    <string name="wishlist_title">Your Wishlist</string>
+    <string name="wishlist_subtitle">Saved pieces curated for your next upgrade.</string>
+    <string name="cart_title">Shopping Cart</string>
+    <string name="orders_title">Your Orders</string>
+    <string name="owner_panel_title">Owner Studio</string>
+    <string name="sign_out">Sign Out</string>
+</resources>
